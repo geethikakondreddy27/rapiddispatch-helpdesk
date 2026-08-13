@@ -1,4 +1,4 @@
-const socket = io();
+const socket = io(window.APP_CONFIG.backendUrl); 
 
 const ticketGrid = document.getElementById('ticket-grid');
 const agentIdElement = document.getElementById('agent-id');
