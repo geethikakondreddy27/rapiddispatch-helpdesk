@@ -11,7 +11,14 @@ const DEFAULT_PORT = 5000;
 
 const createServer = () => {
   const httpServer = http.createServer(app);
-  const io = new Server(httpServer);
+
+  const io = new Server(httpServer, {
+    cors: {
+      origin: process.env.FRONTEND_URL,
+      methods: ['GET', 'POST']
+    }
+  });
+
   const ticketLockService = new TicketLockService();
 
   registerHelpdeskSocket(io, ticketLockService);
@@ -36,10 +43,10 @@ const startServer = () => {
     });
   };
 
-  process.on('SIGINT', () => shutdown('SIGINT'));
-  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.once('SIGINT', () => shutdown('SIGINT'));
+  process.once('SIGTERM', () => shutdown('SIGTERM'));
 
-  httpServer.listen(port, () => {
+  httpServer.listen(port, '0.0.0.0', () => {
     console.log(
       `RapidDispatch Helpdesk server running on port ${port}`
     );
